@@ -4,6 +4,7 @@ const puppeteer = require('puppeteer');
 const { ensureDirectoryExists } = require('./helper');
 const { getDashboardTD, processVolumeData } = require('./utils/dashboard');
 const { crawlInnerVolumePage } = require('./utils/detail-page');
+const { crawlVolumePatternSeven } = require('./volume-patterns/seven');
 
 // If you moved the function above to a separate file, require it here.
 // Otherwise, paste the 'loginStep' function definition here.
@@ -61,8 +62,9 @@ const CONFIG = {
           try {
             await detailPage.goto(deepLink, { waitUntil: 'networkidle2' });
 
-            // Pass the SAME folder path to the deep crawl function
-            await crawlInnerVolumePage(detailPage, folderPath);
+            if (['7', '8'].includes(volumeID)) {
+              await crawlVolumePatternSeven(detailPage, folderPath);
+            }
 
           } catch (error) {
             console.error(`   ❌ Error crawling inner page for V${volumeID}:`, error.message);
